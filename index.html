@@ -8,7 +8,7 @@
 /* ========= EDITE SÓ AQUI ========= */
 const CONFIG = {
   nome: "Du Bronca Bar e Barbearia",
-  frase: "Entre com uma ideia, saia com sua melhor versão.",
+  frase: "Corte na régua, boa resenha e um brinde no final.",
   endereco: "R. Figueiredo de Magalhães, 581, Copacabana, RJ",
   whatsapp: "5521976927599",          // 55 + DDD + número, só números
   demonstracao: true,                 // mude para false quando o dono aprovar
@@ -21,7 +21,7 @@ const CONFIG = {
     1: [9,21], 2: [9,21], 3: [9,21], 4: [9,21], 5: [9,21], 6: [9,20]
   },
   ocupados: [],                       // horários já confirmados, ex: ["26/12 10:00","28/12 14:00"]
-  planilha: "https://script.google.com/macros/s/AKfycbyqQ8RL-9-sTLlEZaHZ8nJQAL2hMtoOgJmV7fKno5-UkEnZO38ukK_qmKQ9onz1BxWh/exec",                       // cole aqui o link do Apps Script (termina em /exec)
+  planilha: "",                       // cole aqui o link do Apps Script (termina em /exec)
   fechadoEm: []                       // datas, ex: ["25/12","01/01"]
 };
 /* ================================= */
@@ -68,38 +68,50 @@ main{position:relative;z-index:1}
 @media(min-width:800px){.d1{width:210px;height:210px;right:calc(50% - 480px)}.d2{width:200px;height:200px;left:calc(50% - 470px)}.d3{width:130px;height:220px;right:calc(50% - 420px)}}
 .ic{position:fixed;width:var(--t);height:var(--t);z-index:0;pointer-events:none;transform:rotate(var(--g));animation:flut 5s ease-in-out infinite alternate}
 @keyframes flut{to{transform:translateY(-16px) rotate(calc(var(--g) + 10deg))}}
-main{margin-top:20px;background:rgba(10,21,32,.9);border:2px solid #ffc145;border-radius:22px}
-h1+p{font:italic 21px/1.4 Georgia,serif;color:#ffc145;margin-bottom:12px}
+main{margin-top:20px;background:rgba(10,21,32,.9);border:2px solid #f6efe0;border-radius:22px}
+h1+p{font:italic 21px/1.4 Georgia,serif;color:#f6efe0;margin-bottom:12px}
 @media(max-width:800px){.ic{width:calc(var(--t)*.5);height:calc(var(--t)*.5);opacity:.55}main{margin:20px 12px}}
-.logo{display:block;width:200px;height:200px;margin:8px auto 0;border-radius:50%;background:#fff;border:5px solid #ffc145;box-shadow:0 8px 24px #0008;animation:entra .5s ease}
+.logo{display:block;width:200px;height:200px;margin:8px auto 0;border-radius:50%;background:#fff;border:5px solid #f6efe0;box-shadow:0 8px 24px #0008;animation:entra .5s ease}
 .logo+h1{margin-top:18px;text-align:center;font-size:40px}
 .logo~p{text-align:center}
+body{background:#2a0b0e}
+body::before{inset:0;animation:none;transform:none;background:radial-gradient(ellipse at 50% 0,#7a1a22 0,transparent 65%),repeating-conic-gradient(#3a1014 0 25%,#260a0d 0 50%) 0 0/56px 56px}
+.poste{height:22px;background:repeating-linear-gradient(90deg,#d6202a 0 28px,#f6efe0 28px 56px);animation:none}
+:root{--caixa:#173252;--suave:#d9cfc4}
+main{background:rgba(14,30,51,.94);border:3px double #f6efe0}
+h1{text-transform:uppercase;letter-spacing:1px;text-shadow:3px 3px 0 #d6202a}
+h1+p{color:#ffd36b}
+.logo{border-color:#d6202a}
+.principal{background:#d6202a}.zap{background:#1f7a45}
+button,input,textarea{border-color:#4a6a92}
 </style>
 </head>
 <body>
 <div class="poste"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="tes" viewBox="0 0 100 100"><path d="M34 68L74 8M66 68L26 8" stroke="#dfe8f0" stroke-width="9" stroke-linecap="round"/><g fill="none" stroke="#ff5a5f" stroke-width="9"><circle cx="27" cy="79" r="13"/><circle cx="73" cy="79" r="13"/></g><circle cx="50" cy="44" r="4" fill="#ffc145"/></symbol>
-<symbol id="pen" viewBox="0 0 100 100"><rect x="6" y="30" width="88" height="24" rx="8" fill="#ffc145"/><path d="M14 54v20M26 54v20M38 54v20M50 54v20M62 54v20M74 54v20M86 54v20" stroke="#ffc145" stroke-width="6" stroke-linecap="round"/></symbol>
-<symbol id="pos" viewBox="0 0 100 100"><rect x="32" y="16" width="36" height="68" fill="#fff"/><path d="M32 34L68 18v14L32 48z" fill="#ff5a5f"/><path d="M32 62L68 46v14L32 76z" fill="#3fa9f5"/><rect x="26" y="8" width="48" height="10" rx="4" fill="#ffc145"/><rect x="26" y="82" width="48" height="10" rx="4" fill="#ffc145"/></symbol>
-<symbol id="big" viewBox="0 0 100 100"><path d="M50 46C38 30 22 36 20 52C17 64 8 64 4 56C6 78 36 80 50 60C64 80 94 78 96 56C92 64 83 64 80 52C78 36 62 30 50 46Z" fill="#e8955a"/></symbol>
-<symbol id="nav" viewBox="0 0 100 100"><path d="M12 30H76Q90 34 84 52H12Z" fill="#dfe8f0"/><path d="M14 52L58 90Q66 96 72 88L30 48Z" fill="#2fd0b5"/></symbol>
-<symbol id="spr" viewBox="0 0 100 100"><rect x="30" y="42" width="40" height="52" rx="12" fill="#9b7bff"/><rect x="40" y="22" width="20" height="20" fill="#dfe8f0"/><path d="M30 12h34v12H30z" fill="#ff5a5f"/><path d="M20 10L8 5M20 18H6M20 26L8 32" stroke="#2fd0b5" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="tes" viewBox="0 0 100 100"><path d="M34 68L74 8M66 68L26 8" stroke="#dfe8f0" stroke-width="9" stroke-linecap="round"/><g fill="none" stroke="#d6202a" stroke-width="9"><circle cx="27" cy="79" r="13"/><circle cx="73" cy="79" r="13"/></g><circle cx="50" cy="44" r="4" fill="#f6efe0"/></symbol>
+<symbol id="pen" viewBox="0 0 100 100"><rect x="6" y="30" width="88" height="24" rx="8" fill="#f6efe0"/><path d="M14 54v20M26 54v20M38 54v20M50 54v20M62 54v20M74 54v20M86 54v20" stroke="#f6efe0" stroke-width="6" stroke-linecap="round"/></symbol>
+<symbol id="pos" viewBox="0 0 100 100"><rect x="32" y="16" width="36" height="68" fill="#fff"/><path d="M32 34L68 18v14L32 48z" fill="#d6202a"/><path d="M32 62L68 46v14L32 76z" fill="#1b3d63"/><rect x="26" y="8" width="48" height="10" rx="4" fill="#f6efe0"/><rect x="26" y="82" width="48" height="10" rx="4" fill="#f6efe0"/></symbol>
+<symbol id="big" viewBox="0 0 100 100"><path d="M50 46C38 30 22 36 20 52C17 64 8 64 4 56C6 78 36 80 50 60C64 80 94 78 96 56C92 64 83 64 80 52C78 36 62 30 50 46Z" fill="#b86b3c"/></symbol>
+<symbol id="nav" viewBox="0 0 100 100"><path d="M12 30H76Q90 34 84 52H12Z" fill="#dfe8f0"/><path d="M14 52L58 90Q66 96 72 88L30 48Z" fill="#d6202a"/></symbol>
+<symbol id="spr" viewBox="0 0 100 100"><rect x="30" y="42" width="40" height="52" rx="12" fill="#1b3d63"/><rect x="40" y="22" width="20" height="20" fill="#dfe8f0"/><path d="M30 12h34v12H30z" fill="#d6202a"/><path d="M20 10L8 5M20 18H6M20 26L8 32" stroke="#d6202a" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="cho" viewBox="0 0 100 100"><path d="M68 40h12q10 0 10 12v12q0 12-10 12H68" fill="none" stroke="#f6efe0" stroke-width="7"/><rect x="22" y="30" width="48" height="62" rx="7" fill="#f4a92a"/><path d="M34 42v38M46 42v38M58 42v38" stroke="#ffd36b" stroke-width="5" stroke-linecap="round"/><g fill="#fff"><circle cx="28" cy="28" r="12"/><circle cx="45" cy="21" r="15"/><circle cx="62" cy="28" r="12"/><rect x="22" y="26" width="48" height="11"/></g></symbol>
+<symbol id="gar" viewBox="0 0 100 100"><path d="M42 6h16v24q14 10 14 26v32q0 8-8 8H36q-8 0-8-8V56q0-16 14-26z" fill="#2e8b57"/><rect x="28" y="54" width="44" height="24" fill="#f6efe0"/><circle cx="50" cy="66" r="7" fill="#d6202a"/><rect x="40" y="4" width="20" height="8" rx="3" fill="#f4a92a"/></symbol>
 </svg>
 <svg class="ic" aria-hidden="true" style="left:1%;top:6%;--t:110px;--g:-20deg;animation-delay:-0.0s"><use href="#tes"/></svg>
-<svg class="ic" aria-hidden="true" style="left:16%;top:3%;--t:80px;--g:8deg;animation-delay:-0.7s"><use href="#big"/></svg>
+<svg class="ic" aria-hidden="true" style="left:16%;top:3%;--t:80px;--g:8deg;animation-delay:-0.7s"><use href="#cho"/></svg>
 <svg class="ic" aria-hidden="true" style="left:79%;top:4%;--t:95px;--g:12deg;animation-delay:-1.4s"><use href="#pos"/></svg>
-<svg class="ic" aria-hidden="true" style="left:91%;top:13%;--t:85px;--g:30deg;animation-delay:-2.1s"><use href="#pen"/></svg>
-<svg class="ic" aria-hidden="true" style="left:10%;top:27%;--t:90px;--g:-10deg;animation-delay:-2.8s"><use href="#spr"/></svg>
+<svg class="ic" aria-hidden="true" style="left:91%;top:13%;--t:85px;--g:30deg;animation-delay:-2.1s"><use href="#gar"/></svg>
+<svg class="ic" aria-hidden="true" style="left:10%;top:27%;--t:90px;--g:-10deg;animation-delay:-2.8s"><use href="#cho"/></svg>
 <svg class="ic" aria-hidden="true" style="left:83%;top:30%;--t:115px;--g:25deg;animation-delay:-3.5s"><use href="#tes"/></svg>
 <svg class="ic" aria-hidden="true" style="left:2%;top:45%;--t:105px;--g:-12deg;animation-delay:-4.2s"><use href="#pos"/></svg>
-<svg class="ic" aria-hidden="true" style="left:17%;top:54%;--t:95px;--g:15deg;animation-delay:-4.9s"><use href="#nav"/></svg>
-<svg class="ic" aria-hidden="true" style="left:78%;top:54%;--t:100px;--g:-12deg;animation-delay:-5.6s"><use href="#big"/></svg>
+<svg class="ic" aria-hidden="true" style="left:17%;top:54%;--t:95px;--g:15deg;animation-delay:-4.9s"><use href="#cho"/></svg>
+<svg class="ic" aria-hidden="true" style="left:78%;top:54%;--t:100px;--g:-12deg;animation-delay:-5.6s"><use href="#gar"/></svg>
 <svg class="ic" aria-hidden="true" style="left:91%;top:48%;--t:80px;--g:14deg;animation-delay:-6.3s"><use href="#spr"/></svg>
-<svg class="ic" aria-hidden="true" style="left:5%;top:70%;--t:110px;--g:-8deg;animation-delay:-7.0s"><use href="#big"/></svg>
+<svg class="ic" aria-hidden="true" style="left:5%;top:70%;--t:110px;--g:-8deg;animation-delay:-7.0s"><use href="#cho"/></svg>
 <svg class="ic" aria-hidden="true" style="left:21%;top:79%;--t:85px;--g:-28deg;animation-delay:-7.7s"><use href="#pen"/></svg>
-<svg class="ic lado" aria-hidden="true" style="left:38%;top:80%;--t:85px;--g:10deg;animation-delay:-8.4s"><use href="#tes"/></svg>
-<svg class="ic lado" aria-hidden="true" style="left:56%;top:79%;--t:90px;--g:8deg;animation-delay:-9.1s"><use href="#spr"/></svg>
+<svg class="ic lado" aria-hidden="true" style="left:38%;top:80%;--t:85px;--g:10deg;animation-delay:-8.4s"><use href="#gar"/></svg>
+<svg class="ic lado" aria-hidden="true" style="left:56%;top:79%;--t:90px;--g:8deg;animation-delay:-9.1s"><use href="#cho"/></svg>
 <svg class="ic" aria-hidden="true" style="left:72%;top:76%;--t:100px;--g:-18deg;animation-delay:-9.8s"><use href="#nav"/></svg>
 <svg class="ic" aria-hidden="true" style="left:88%;top:73%;--t:105px;--g:10deg;animation-delay:-10.5s"><use href="#pos"/></svg>
 
